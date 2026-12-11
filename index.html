@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0066cc;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004c99;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registration Form</h2>
+
+    <form id="myForm">
+
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Address:</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+
+        <label>Email ID:</label>
+        <input type="text" id="email" placeholder="Enter your email">
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone" placeholder="Enter phone number">
+
+        <label>Gender:</label>
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Submit</button>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let gender = document.getElementById("gender").value;
+
+    let message = document.getElementById("message");
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phonePattern = /^[0-9]{10}$/;
+    let namePattern = /^[A-Za-z ]+$/;
+
+    if (name === "" || !namePattern.test(name)) {
+        message.style.color = "red";
+        message.innerHTML = "Please enter a valid name!";
+    }
+
+    else if (address.length < 5) {
+        message.style.color = "red";
+        message.innerHTML = "Please enter a valid address!";
+    }
+
+    else if (!emailPattern.test(email)) {
+        message.style.color = "red";
+        message.innerHTML = "Please enter a valid email!";
+    }
+
+    else if (!phonePattern.test(phone)) {
+        message.style.color = "red";
+        message.innerHTML = "Enter a valid 10-digit phone number!";
+    }
+
+    else if (gender === "") {
+        message.style.color = "red";
+        message.innerHTML = "Please select your gender!";
+    }
+
+    else {
+        message.style.color = "green";
+        message.innerHTML = "Form Submitted Successfully!";
+
+        document.getElementById("myForm").reset();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
